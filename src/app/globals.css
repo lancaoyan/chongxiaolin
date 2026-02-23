@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f9f4d7; /* 浅黄米色背景 */
+  --foreground: #8b0000; /* 深红色文字 */
+  --primary: #ff6b6b; /* 红色主色调 */
+  --primary-dark: #ee5a52; /* 深色红色 */
+  --secondary: #f9f06b; /* 黄色背景 */
+  --accent: #ff6b6b; /* 强调色 */
+  --text-muted: #8b000080; /* 半透明深红色文字 */
+  --border: #8b000030; /* 边框颜色 */
+  --success: #28a745; /* 成功色 */
+  --warning: #ffc107; /* 警告色 */
+  --error: #dc3545; /* 错误色 */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #f9f4d7; /* 浅黄米色背景 */
+    --foreground: #8b0000; /* 深红色文字 */
+    --primary: #ff6b6b; /* 红色主色调 */
+    --primary-dark: #ee5a52; /* 深色红色 */
+    --secondary: #f9f06b; /* 黄色背景 */
+    --text-muted: #8b000080; /* 半透明深红色文字 */
+    --border: #8b000030; /* 边框颜色 */
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* 网格背景 */
+.container {
+  position: relative;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(to right, var(--foreground) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--foreground) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  @apply bg-primary hover:bg-primary-dark text-white font-medium py-2 px-4 rounded transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5;
+}
+
+.btn-secondary {
+  @apply bg-secondary hover:bg-yellow-200 text-foreground font-medium py-2 px-4 rounded transition-all duration-300;
+}
+
+/* 卡片样式 */
+.card {
+  @apply bg-yellow-100 rounded shadow-md p-4 transition-all duration-300 hover:shadow-lg border border-foreground/20;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .container {
+    @apply px-4;
+  }
+  
+  .container::before {
+    background-size: 30px 30px;
+  }
+}
+
+/* 复古风格的全局样式 */
+.text-primary {
+  color: var(--primary);
+}
+
+.bg-primary {
+  background-color: var(--primary);
+}
+
+.border-primary {
+  border-color: var(--primary);
+}
+
+/* 装饰性边框 */
+.retro-border {
+  position: relative;
+  border: 2px solid var(--foreground);
+  box-shadow: 3px 3px 0 rgba(139, 0, 0, 0.2);
+}
+
+.retro-border::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  border: 1px solid var(--foreground);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 复古纹理背景 */
+.retro-texture {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(139, 0, 0, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(139, 0, 0, 0.05) 0%, transparent 50%);
+  background-size: 20px 20px;
+}
+
+/* 复古按钮 */
+.retro-btn {
+  @apply relative bg-primary hover:bg-primary-dark text-white font-medium py-3 px-6 rounded transition-all duration-300 transform hover:-translate-y-1;
+  box-shadow: 3px 3px 0 rgba(139, 0, 0, 0.3);
+}
+
+.retro-btn:hover {
+  box-shadow: 5px 5px 0 rgba(139, 0, 0, 0.4);
+}
+
+/* 复古卡片 */
+.retro-card {
+  @apply bg-yellow-50 rounded-lg p-6 transition-all duration-300 hover:shadow-lg;
+  border: 2px solid var(--foreground);
+  box-shadow: 4px 4px 0 rgba(139, 0, 0, 0.2);
+}
+
+/* 标题样式 */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* 链接样式 */
+a {
+  @apply text-foreground hover:text-primary transition-colors duration-300;
+  position: relative;
+}
+
+a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--primary);
+  transition: width 0.3s ease;
+}
+
+a:hover::after {
+  width: 100%;
+}
+
+/* 图片样式 */
+img {
+  @apply rounded-md shadow-md;
+  border: 1px solid var(--border);
+}
+
+/* 复古图标 */
+.retro-icon {
+  @apply inline-block p-2 rounded-full bg-secondary text-foreground mr-2;
+  box-shadow: 2px 2px 0 rgba(139, 0, 0, 0.2);
+}
+
+/* 网格布局 */
+.grid-layout {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+}
+
+/* 主内容区域 */
+.main-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 64px; /* 为顶部导航栏留出空间 */
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(139, 0, 0, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(139, 0, 0, 0.05) 0%, transparent 50%);
+  background-size: 20px 20px;
+}
+
+/* 复古分隔线 */
+.retro-divider {
+  @apply my-8 border-t-2 border-dashed border-foreground/30;
+}
+
+/* 复古标签 */
+.retro-tag {
+  @apply inline-block px-4 py-1 rounded-full text-sm font-medium;
+  background-color: var(--secondary);
+  color: var(--foreground);
+  border: 1px solid var(--foreground);
+  box-shadow: 2px 2px 0 rgba(139, 0, 0, 0.1);
+}
